@@ -105,6 +105,10 @@ section{position:relative}
 .proj-media img{position:absolute;left:50%;transform:translateX(-50%)}
 .proj-docente .proj-media img{top:50%;transform:translate(-50%,-50%);height:90%;width:auto}
 .proj-shadow .proj-media img{top:50%;transform:translate(-50%,-46%);width:auto;height:78%;max-width:86%;object-fit:contain}
+.proj-ut{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}
+.proj-ut .proj-media{height:auto;min-height:380px}
+.proj-ut .proj-media img{top:50%;transform:translate(-50%,-50%);width:88%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -24px rgba(0,0,0,.9),0 0 0 1px rgba(155,48,255,.25)}
+@media (max-width:900px){.proj-ut{display:flex}.proj-ut .proj-media{min-height:0;height:280px}.proj-ut .proj-media img{width:92%}}
 .proj-num{position:absolute;top:22px;left:24px;font:400 64px/1 var(--f-big);color:rgba(255,255,255,.08)}
 .proj-year{position:absolute;top:26px;right:24px;color:var(--muted)}
 .proj-body{display:flex;flex-direction:column;gap:14px;padding:30px 30px 32px;flex:1}
@@ -445,7 +449,7 @@ section{position:relative}
         <h2 class="h2">Mis <span class="accent">proyectos</span></h2>
       </div>
       <img class="head-bot" src="img/bot-senala.webp" alt="" aria-hidden="true" loading="lazy">
-      <p>Dos proyectos en los que trabajé desde la idea hasta las pruebas.</p>
+      <p>Tres proyectos en los que trabajé desde la idea hasta las pruebas.</p>
     </div>
 
     <div class="projects">
@@ -478,6 +482,20 @@ section{position:relative}
           <a class="doc-btn" href="docs/shadowbot-ieee.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Leer documentación IEEE (PDF)</a>
           <a class="doc-btn doc-btn-2" href="https://github.com/gabgari/SHADOWBOT-codigo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Ver código en GitHub</a>
           <a class="proj-cta" href="https://gabgari.github.io/SHADOW-BOT/" target="_blank" rel="noopener">Ver Shadow Bot
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="proj proj-ut rv">
+        <div class="proj-media">
+          <span class="proj-num">03</span><span class="proj-year mono">2026</span>
+          <img src="img/universal-transcript.webp" alt="Universal Transcript: ventana flotante transcribiendo una clase en vivo" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Universal Transcript</h3>
+          <p class="proj-sub">Transcripción en vivo del audio de Windows</p>
+          <p>Convierte en texto, en tiempo real, todo lo que suena en la PC (clases, reuniones, videos) sin micrófono. Ventana flotante translúcida siempre visible, exportación a TXT, MD y SRT, y un asistente que responde preguntas sobre lo escuchado. Funciona 100 % local.</p>
+          <div class="tags"><span>Python</span><span>PySide6 · Qt</span><span>faster-whisper</span><span>WASAPI loopback</span><span>Gemini API</span><span>Inno Setup</span></div>
+          <a class="proj-cta" href="https://gabgari.github.io/UniversalTranscript/" target="_blank" rel="noopener">Ver Universal Transcript
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
