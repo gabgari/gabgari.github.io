@@ -108,6 +108,7 @@ section{position:relative}
 .proj-ut{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}
 .proj-ut .proj-media{height:auto;min-height:380px}
 .proj-ut .proj-media img{top:50%;transform:translate(-50%,-50%);width:88%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px -24px rgba(0,0,0,.9),0 0 0 1px rgba(155,48,255,.25)}
+@media (min-width:901px){.proj-ab .proj-media{min-height:480px}.proj-ab .proj-media img{width:80%}}
 @media (max-width:900px){.proj-ut{display:flex}.proj-ut .proj-media{min-height:0;height:280px}.proj-ut .proj-media img{width:92%}}
 .proj-num{position:absolute;top:22px;left:24px;font:400 64px/1 var(--f-big);color:rgba(255,255,255,.08)}
 .proj-year{position:absolute;top:26px;right:24px;color:var(--muted)}
@@ -449,7 +450,7 @@ section{position:relative}
         <h2 class="h2">Mis <span class="accent">proyectos</span></h2>
       </div>
       <img class="head-bot" src="img/bot-senala.webp" alt="" aria-hidden="true" loading="lazy">
-      <p>Tres proyectos en los que trabajé desde la idea hasta las pruebas.</p>
+      <p>Cuatro proyectos en los que trabajé desde la idea hasta las pruebas.</p>
     </div>
 
     <div class="projects">
@@ -497,6 +498,20 @@ section{position:relative}
           <div class="tags"><span>Python</span><span>PySide6 · Qt</span><span>faster-whisper</span><span>WASAPI loopback</span><span>Gemini API</span><span>Inno Setup</span></div>
           <a class="doc-btn" href="docs/universal-transcript-ieee.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Ver artículo (PDF, formato IEEE)</a>
           <a class="proj-cta" href="https://gabgari.github.io/UniversalTranscript/" target="_blank" rel="noopener">Ver Universal Transcript
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="proj proj-ut proj-ab rv">
+        <div class="proj-media">
+          <span class="proj-num">04</span><span class="proj-year mono">2026</span>
+          <img src="img/administrador-barbershop.webp" alt="Administrador Barbershop: elegir barbero, día y hora desde el celular" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <h3 class="proj-title">Administrador Barbershop</h3>
+          <p class="proj-sub">Citas y administración para barberías</p>
+          <p>El cliente elige barbero, día y hora desde el celular, sin crear cuenta, y recibe su boleto. El dueño ve la agenda del día de todo su equipo y administra servicios, productos y galería. Un solo sistema atiende a varias barberías.</p>
+          <div class="tags"><span>React</span><span>TypeScript</span><span>Node.js · Fastify</span><span>MongoDB</span><span>PWA</span><span>Gemini API</span></div>
+          <a class="proj-cta" href="https://gabgari.github.io/barberia-app/" target="_blank" rel="noopener">Ver Administrador Barbershop
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
