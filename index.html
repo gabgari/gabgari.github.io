@@ -98,6 +98,13 @@ section{position:relative}
 .sec-head p{max-width:420px;color:var(--muted);font-size:15px}
 
 /* proyectos */
+.proj-index{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.proj-index a{display:flex;align-items:center;gap:12px;height:100%;min-height:60px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--white);font-weight:600;font-size:15px;line-height:1.25;text-decoration:none;transition:border-color .2s}
+.proj-index a:hover{border-color:var(--p)}
+.proj-index span{font:400 26px/1 var(--f-big);color:var(--hi)}
+.proj{scroll-margin-top:120px}
+@media (max-width:1000px){.proj-index{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.proj-index{grid-template-columns:1fr;gap:8px}}
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .proj{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .25s,transform .25s}
 .proj:hover{border-color:rgba(155,48,255,.55);transform:translateY(-4px)}
@@ -433,7 +440,7 @@ section{position:relative}
     <div class="hero-right">
       <p class="hero-quote"><b>↗</b>Me gusta diseñar, programar, probar con usuarios y documentar.</p>
       <div class="stats">
-        <div class="stat"><strong>2</strong><span>Proyectos<br>propios</span></div>
+        <div class="stat"><strong>4</strong><span>Proyectos<br>propios</span></div>
         <div class="stat"><strong>1</strong><span>Artículo<br>científico</span></div>
         <div class="stat"><strong>7</strong><span>Docentes<br>en piloto</span></div>
       </div>
@@ -453,8 +460,15 @@ section{position:relative}
       <p>Cuatro proyectos en los que trabajé desde la idea hasta las pruebas.</p>
     </div>
 
+    <ol class="proj-index rv">
+      <li><a href="#app-docente"><span>01</span>App Docente</a></li>
+      <li><a href="#shadow-bot"><span>02</span>Shadow Bot</a></li>
+      <li><a href="#universal-transcript"><span>03</span>Universal Transcript</a></li>
+      <li><a href="#administrador-barbershop"><span>04</span>Administrador Barbershop</a></li>
+    </ol>
+
     <div class="projects">
-      <article class="proj proj-docente rv">
+      <article class="proj proj-docente rv" id="app-docente">
         <div class="proj-media">
           <span class="proj-num">01</span><span class="proj-year mono">2026</span>
           <img src="img/docente.webp" alt="App Docente en un teléfono" loading="lazy">
@@ -470,7 +484,7 @@ section{position:relative}
         </div>
       </article>
 
-      <article class="proj proj-shadow rv">
+      <article class="proj proj-shadow rv" id="shadow-bot">
         <div class="proj-media">
           <span class="proj-num">02</span><span class="proj-year mono">2026</span>
           <img src="img/shadowbot.webp" alt="Vehículo SHADOW BOT" loading="lazy">
@@ -486,7 +500,7 @@ section{position:relative}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
-      <article class="proj proj-ut rv">
+      <article class="proj proj-ut rv" id="universal-transcript">
         <div class="proj-media">
           <span class="proj-num">03</span><span class="proj-year mono">2026</span>
           <img src="img/universal-transcript.webp" alt="Universal Transcript: ventana flotante transcribiendo una clase en vivo" loading="lazy">
@@ -501,7 +515,7 @@ section{position:relative}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
       </article>
-      <article class="proj proj-ut proj-ab rv">
+      <article class="proj proj-ut proj-ab rv" id="administrador-barbershop">
         <div class="proj-media">
           <span class="proj-num">04</span><span class="proj-year mono">2026</span>
           <img src="img/administrador-barbershop.webp" alt="Administrador Barbershop: elegir barbero, día y hora desde el celular" loading="lazy">
