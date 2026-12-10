@@ -1,0 +1,10 @@
+{
+  "titulo": "nombre corto de la tarjeta",
+  "tipo": "prompt · midjourney",
+  "descripcion": "una o dos líneas de qué es o para qué sirve.",
+  "etiquetas": ["etiqueta1", "etiqueta2"],
+  "imagen": "prompts/imagen-ia/nombre-de-tu-imagen.webp",
+  "prompt": "aquí va el texto del prompt. usa \\n para saltos de línea y \\\" para comillas.",
+  "archivo": "prompts/auditoria/nombre-de-tu-archivo.md",
+  "enlace": "https://..."
+}

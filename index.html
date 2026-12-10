@@ -735,7 +735,7 @@ const folders = [
   {id:'auditoria', name:'auditoria', col:'#d6d8de', desc:'prompts para revisiones y auditorías de sistemas, código y seguridad', items:[]},
   {id:'skills', name:'skills', col:'#2a2832', desc:'instrucciones y skills personalizadas para asistentes de IA', items:[]}
 ];
-/* el contenido de cada carpeta vive en prompts/prompts.json (ver COMO-AGREGAR-PROMPTS.md) */
+/* el contenido de cada carpeta vive en prompts/prompts.json (ver REVISAESTO/2-COMO-AGREGAR-PROMPTS.md) */
 const folderSvg = col => `<svg viewBox="0 0 84 68" aria-hidden="true"><path d="M4 12a6 6 0 0 1 6-6h20l8 8h36a6 6 0 0 1 6 6v38a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" fill="${col}" stroke="#101014" stroke-width="2.5"/></svg>`;
 const filesEl = $('#files'), fview = $('#fview'), crumb = $('#crumb');
 const countText = f => f.items.length ? f.items.length + (f.items.length === 1 ? ' archivo' : ' archivos') : 'vacía · pronto';

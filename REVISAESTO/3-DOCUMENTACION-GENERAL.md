@@ -25,7 +25,7 @@ Es un **sitio estático**: un solo archivo `index.html` (con su CSS y su JavaScr
 | `src/` | **Código fuente del gafete** (React + three.js). Solo si quieres cambiar el gafete. | Rara vez |
 | `vite.badge.config.js`, `package.json` | Configuración para recompilar el gafete. | No |
 | `.nojekyll` | Le dice a GitHub Pages que sirva los archivos tal cual (sin esto, los `.md` daban error 404). | **No lo borres** |
-| `DOCUMENTACION.md`, `COMO-AGREGAR-PROMPTS.md` | Estas guías. | Sí |
+| `REVISAESTO/` | Estas guías (empieza por `1-EMPIEZA-AQUI.md`). | Sí |
 
 Las librerías de animación (**GSAP** y **Lenis**) se cargan desde internet (CDN) al inicio de `index.html`; no hay que instalarlas.
 
