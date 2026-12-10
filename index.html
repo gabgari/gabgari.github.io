@@ -488,6 +488,39 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 .pi-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .pi-img:hover img{transform:scale(1.04)}
 </style>
+
+<style>
+/* ANTENA PARABÓLICA de fondo en la portada (decorativa, detrás del gafete) */
+.dish{position:absolute;z-index:0;pointer-events:none;left:50%;right:-3%;top:-3%;bottom:-3%}
+.dish svg{width:100%;height:100%;overflow:visible}
+.dish .d-fill{fill:url(#dishG)}
+.dish .d-ring{fill:none;stroke:rgba(123,60,255,.34);stroke-width:1.5}
+.dish .d-rib{fill:none;stroke:rgba(23,22,21,.11);stroke-width:1.1}
+.dish .d-rim{fill:none;stroke:rgba(23,22,21,.36);stroke-width:3}
+.dish .d-strut{stroke:rgba(23,22,21,.22);stroke-width:2.2;stroke-linecap:round}
+.dish .d-mast path,.dish .d-mast rect{fill:none;stroke:rgba(23,22,21,.20);stroke-width:2.2}
+.dish .d-feed path,.dish .d-feed rect{fill:rgba(244,241,234,.9);stroke:rgba(23,22,21,.38);stroke-width:2}
+.dish .d-led{fill:#7b3cff;filter:drop-shadow(0 0 6px #9d6bff)}
+.dish .d-waves path{fill:none;stroke:#7b3cff;stroke-width:2.4;stroke-linecap:round;opacity:0}
+.dish .d-note path{fill:none;stroke:rgba(23,22,21,.28);stroke-width:1.4;stroke-dasharray:4 4}
+.dish .d-note text{font:500 19px var(--m);fill:rgba(23,22,21,.45);letter-spacing:.05em}
+.dish .d-sway{transform-box:view-box;transform-origin:23% 55%}
+@media (prefers-reduced-motion:no-preference){
+  .dish .d-sway{animation:dishSway 12s ease-in-out infinite}
+  .dish .d-waves path{animation:dishWave 3.6s ease-out infinite}
+  .dish .d-waves path:nth-child(2){animation-delay:.35s}
+  .dish .d-waves path:nth-child(3){animation-delay:.7s}
+  .dish .d-led{animation:dishLed 3.6s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){.dish .d-waves path{opacity:.35}}
+@keyframes dishSway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+@keyframes dishWave{0%{opacity:0;translate:14px 0}25%{opacity:.75}100%{opacity:0;translate:-18px 0}}
+@keyframes dishLed{0%,100%{opacity:.55}30%{opacity:1}}
+/* vertical / celular: más tenue y centrada detrás del gafete */
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){
+  .dish{left:-22%;right:-46%;top:0;bottom:auto;height:min(92vw,var(--zone,650px));opacity:.85}
+}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -500,11 +533,41 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 <div class="fabric" aria-hidden="true"></div>
 <main>
 <section class="hero" id="inicio">
+  <div class="dish" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet">
+<defs><radialGradient id="dishG" cx="35%" cy="50%" r="65%"><stop offset="0" stop-color="#7b3cff" stop-opacity=".10"/><stop offset="1" stop-color="#7b3cff" stop-opacity="0"/></radialGradient></defs>
+<g class="d-mast"><path d="M285 600 L285 1010 M315 600 L315 1010" /><path d="M285 680 L315 740 M315 740 L285 800 M285 800 L315 860 M315 860 L285 920 M285 920 L315 980"/><rect x="262" y="560" width="76" height="56" rx="6"/></g>
+<g class="d-sway">
+<ellipse class="d-fill" cx="330" cy="470" rx="165" ry="470" transform="rotate(-10 330 470)"/>
+<ellipse class="d-ring" cx="314.0" cy="470" rx="132.0" ry="376.0" transform="rotate(-10 314.0 470)"/>
+<ellipse class="d-ring" cx="298.0" cy="470" rx="99.0" ry="282.0" transform="rotate(-10 298.0 470)"/>
+<ellipse class="d-ring" cx="282.0" cy="470" rx="66.0" ry="188.0" transform="rotate(-10 282.0 470)"/>
+<ellipse class="d-ring" cx="266.0" cy="470" rx="33.0" ry="94.0" transform="rotate(-10 266.0 470)"/>
+<polyline class="d-rib" points="254.8,469.4 298.5,464.3 347.0,458.5 395.5,452.8 444.0,447.1 492.5,441.3"/>
+<polyline class="d-rib" points="255.2,474.1 302.3,511.3 354.6,552.6 406.9,594.0 459.2,635.3 511.5,676.6"/>
+<polyline class="d-rib" points="254.6,477.7 296.4,547.3 342.8,624.6 389.2,701.9 435.5,779.2 481.9,856.5"/>
+<polyline class="d-rib" points="253.2,479.3 282.3,562.6 314.6,655.1 347.0,747.7 379.3,840.3 411.6,932.9"/>
+<polyline class="d-rib" points="251.4,478.3 263.9,553.0 277.8,636.1 291.7,719.1 305.5,802.1 319.4,885.2"/>
+<polyline class="d-rib" points="249.6,475.1 246.0,521.2 242.0,572.5 238.1,623.7 234.1,675.0 230.1,726.2"/>
+<polyline class="d-rib" points="248.4,470.6 233.5,475.7 217.0,481.5 200.5,487.2 184.0,492.9 167.5,498.7"/>
+<polyline class="d-rib" points="248.0,465.9 229.7,428.7 209.4,387.4 189.1,346.0 168.8,304.7 148.5,263.4"/>
+<polyline class="d-rib" points="248.6,462.3 235.6,392.7 221.2,315.4 206.8,238.1 192.5,160.8 178.1,83.5"/>
+<polyline class="d-rib" points="250.0,460.7 249.7,377.4 249.4,284.9 249.0,192.3 248.7,99.7 248.4,7.1"/>
+<polyline class="d-rib" points="251.8,461.7 268.1,387.0 286.2,303.9 304.3,220.9 322.5,137.9 340.6,54.8"/>
+<polyline class="d-rib" points="253.6,464.9 286.0,418.8 322.0,367.5 357.9,316.3 393.9,265.0 429.9,213.8"/>
+<ellipse class="d-rim" cx="330" cy="470" rx="165" ry="470" transform="rotate(-10 330 470)"/>
+<line class="d-strut" x1="248.4" y1="7.1" x2="760" y2="430"/>
+<line class="d-strut" x1="411.6" y1="932.9" x2="760" y2="430"/>
+<line class="d-strut" x1="492.5" y1="441.3" x2="760" y2="430"/>
+<g class="d-feed"><path d="M745 412 L790 400 L790 460 L745 448 Z"/><rect x="790" y="410" width="34" height="40" rx="4"/><circle class="d-led" cx="742" cy="430" r="6"/></g>
+<g class="d-waves"><path d="M860 370 A90 90 0 0 1 860 490"/><path d="M900 340 A130 130 0 0 1 900 520"/><path d="M940 310 A170 170 0 0 1 940 550"/></g>
+<g class="d-note"><path d="M806 458 L806 540"/><text x="782" y="572">lnb</text></g>
+</g>
+</svg></div>
   <div class="lanyard-wrap" id="badge"></div>
   <div class="w content">
     <div class="stickers"><span class="stk uv">ing. telecom</span><span class="stk lime">uaeh '27</span><span class="stk">hidalgo, mx</span></div>
     <h1 id="h1"><span class="sp">hola, soy </span><span class="hl">gabriel</span> <span class="uvt">garcía</span></h1>
-    <p class="lead">estudiando ingeniería en telecomunicaciones entendí lo importante que es un buen sistema de transmisión y recepción: que sea seguro y que siempre esté al servicio de quien lo usa. es la idea que intento llevar a todo lo que construyo.</p>
+    <p class="lead">Estudiando ingeniería en telecomunicaciones entendí lo importante que es un buen sistema de transmisión y recepción: que sea seguro y que siempre esté al servicio de quien lo usa.</p>
     <div class="ctas"><a class="btn dark" href="#proyectos">ver proyectos ↓</a><a class="btn" href="docs/CV_Angel_Gabriel_Garcia_Rivera.pdf" download>descargar cv</a></div>
     <div class="tip mono">// tip: el gafete se arrastra. y se voltea si le das clic.</div>
   </div>
