@@ -461,6 +461,27 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 @media (min-width:1800px){.w{max-width:1480px}.hero h1{font-size:clamp(54px,6.4vw,150px)}.hero p.lead{font-size:21px;max-width:540px}.kb{--u:clamp(30px,4.2vw,90px)}}
 @media (min-width:2400px){.w{max-width:1760px}body{font-size:19px}}
 </style>
+
+<style>
+/* tarjetas dentro de las carpetas de prompts */
+.items{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.pitem{position:relative;padding:20px 20px 18px;background:var(--bone);border:2px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 var(--ink);color:var(--ink)}
+.pitem::after{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(23,22,21,.2);border-radius:5px;pointer-events:none}
+.pi-top{display:flex;align-items:center;justify-content:space-between}
+.pi-kind{font:700 11px var(--m);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bone);padding:4px 8px;border-radius:3px}
+.pi-dot{width:10px;height:10px;border-radius:50%;background:var(--uv);box-shadow:0 0 0 3px rgba(123,60,255,.2)}
+.pitem h4{font:800 28px/1 var(--d);letter-spacing:-.03em;margin:14px 0 0}
+.pitem p{margin:8px 0 0;color:#4a4744;font-size:15.5px;line-height:1.5}
+.pi-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pi-tags span{font:500 12px var(--m);background:#e2ddd3;padding:3px 8px;border-radius:3px}
+.pi-acts{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pi-btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font:700 13px var(--m);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.pi-btn:hover{background:var(--uv);border-color:var(--uv);color:#fff;transform:translateY(-1px)}
+.pi-btn.dark{background:var(--ink);color:var(--bone)}
+.pi-prompt{position:relative;z-index:1;margin-top:14px}
+.pi-prompt summary{cursor:pointer;font:700 12px var(--m);color:var(--uv)}
+.pi-prompt pre{margin:10px 0 0;padding:14px;background:#141312;color:#e9e7ef;border-radius:6px;font:400 12.5px/1.6 var(--m);white-space:pre-wrap;word-break:break-word}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -691,7 +712,10 @@ const folders = [
   {id:'imagen-ia', name:'imagen-ia', col:'#7b3cff', desc:'imágenes generadas con IA y el prompt exacto para recrearlas', items:[]},
   {id:'ux-ui', name:'ux-ui', col:'#4c1d95', desc:'prompts para diseñar interfaces y revisar experiencia de usuario', items:[]},
   {id:'auditoria', name:'auditoria', col:'#d6d8de', desc:'prompts para revisiones y auditorías de sistemas, código y seguridad', items:[]},
-  {id:'skills', name:'skills', col:'#2a2832', desc:'instrucciones y skills personalizadas para asistentes de IA', items:[]}
+  {id:'skills', name:'skills', col:'#2a2832', desc:'instrucciones y skills personalizadas para asistentes de IA', items:[
+    { title: 'portafolio-gen-z', kind: 'skill · SKILL.md', desc: 'crea un portafolio como este con tus datos, fotos y colores: gafete 3D, tema claro/oscuro al hacer scroll, teclado mecánico del stack y más. funciona con cualquier agente de ia (claude code, cursor, copilot, chatgpt, gemini…).', tags: ['portafolio', 'html', 'gsap', 'three.js'], file: 'prompts/skills/portafolio-gen-z/SKILL.md', gh: 'https://github.com/gabgari/gabgari.github.io/blob/main/prompts/skills/portafolio-gen-z/SKILL.md',
+      prompt: 'Usa el skill "portafolio-gen-z" (https://gabgari.github.io/prompts/skills/portafolio-gen-z/SKILL.md; si no puedes abrir enlaces, te lo adjunto) y crea mi portafolio personal idéntico en estructura y estilo a https://gabgari.github.io, pero con MIS datos y preferencias.\nAntes de escribir código, hazme la entrevista del paso 1 del skill (una sola tanda de preguntas). No inventes experiencia, proyectos ni habilidades: si falta un dato, pregúntamelo o déjalo fuera.\nEntrégame el sitio funcionando, revisado en celular y escritorio, y listo para publicar en GitHub Pages.' }
+  ]}
 ];
 const folderSvg = col => `<svg viewBox="0 0 84 68" aria-hidden="true"><path d="M4 12a6 6 0 0 1 6-6h20l8 8h36a6 6 0 0 1 6 6v38a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" fill="${col}" stroke="#101014" stroke-width="2.5"/></svg>`;
 const filesEl = $('#files'), fview = $('#fview'), crumb = $('#crumb');
@@ -704,13 +728,20 @@ const openFolder = id => {
   filesEl.hidden = true; fview.hidden = false;
   crumb.innerHTML = `<button type="button" data-root>~/gabriel/prompts</button><span>/ ${esc(f.name)}</span>`;
   fview.innerHTML = `<button type="button" class="back" data-root>← volver</button>` + (f.items.length
-    ? `<div class="items">${f.items.map(it => `<div class="pc-item">${esc(it.title)}</div>`).join('')}</div>`
+    ? `<div class="items">${f.items.map((it, i) => `<article class="pitem"><div class="pi-top"><span class="pi-kind">${esc(it.kind)}</span><span class="pi-dot"></span></div><h4>${esc(it.title)}</h4><p>${esc(it.desc)}</p><div class="pi-tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><div class="pi-acts"><a class="pi-btn dark" href="${esc(it.file)}" download="SKILL.md">descargar ↓</a>${it.prompt ? `<button type="button" class="pi-btn" data-copy="${f.id}:${i}">copiar prompt maestro</button>` : ''}${it.gh ? `<a class="pi-btn" href="${esc(it.gh)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</div>${it.prompt ? `<details class="pi-prompt"><summary>ver prompt maestro</summary><pre>${esc(it.prompt)}</pre></details>` : ''}</article>`).join('')}</div>`
     : `<div class="empty">${folderSvg(f.col)}<div><b>${esc(f.name)}/ está vacía (por ahora)</b><p>${esc(f.desc)}. muy pronto subo los primeros.</p></div></div>`);
   if (window.gsap && !reduce) gsap.from(fview.children, { y: 14, opacity: 0, duration: .4, stagger: .06, ease: 'power3.out' });
   fview.querySelector('.back').focus({ preventScroll: true });
 };
-filesEl.innerHTML = folders.map(f => `<button type="button" class="file" data-id="${f.id}">${folderSvg(f.col)}<b>${esc(f.name)}/</b><small>${f.items.length ? f.items.length + ' archivos' : 'vacía · pronto'}</small></button>`).join('');
+filesEl.innerHTML = folders.map(f => `<button type="button" class="file" data-id="${f.id}">${folderSvg(f.col)}<b>${esc(f.name)}/</b><small>${f.items.length ? f.items.length + (f.items.length === 1 ? ' archivo' : ' archivos') : 'vacía · pronto'}</small></button>`).join('');
 filesEl.addEventListener('click', e => { const b = e.target.closest('.file'); if (b) openFolder(b.dataset.id); });
+fview.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const [fid, i] = b.dataset.copy.split(':'); const it = folders.find(x => x.id === fid).items[+i];
+  const old = b.textContent;
+  try { await navigator.clipboard.writeText(it.prompt); b.textContent = 'copiado ✓'; } catch { b.textContent = 'ábrelo abajo y cópialo'; }
+  setTimeout(() => b.textContent = old, 1800);
+});
 $('.finder').addEventListener('click', e => { if (e.target.closest('[data-root]')) { showRoot(); filesEl.querySelector('.file')?.focus({ preventScroll: true }); } });
 showRoot();
 if (shot && qs.get('open')) openFolder(qs.get('open'));
