@@ -767,20 +767,19 @@ $('#chat').innerHTML = chat.map(([who, html]) => { const side = who.startsWith('
 const out = $('#out'), cin = $('#cin');
 const print = (html, cls = '') => { out.insertAdjacentHTML('beforeend', `<div class="${cls}">${html}</div>`); out.scrollTop = out.scrollHeight; };
 const cmds = {
-  help: () => 'comandos: <b>b0t</b>, <b>sobre</b>, <b>experiencia</b>, <b>proyectos</b>, <b>contacto</b>, <b>cv</b>, <b>ping</b>, <b>clear</b>',
+  help: () => 'comandos: <b>sobre</b>, <b>experiencia</b>, <b>proyectos</b>, <b>contacto</b>, <b>cv</b>, <b>ping</b>, <b>clear</b>',
   sobre: () => 'gabriel garcía · estudiante de ing. en telecomunicaciones (uaeh, 2022–2027) · hidalgo, mx',
   experiencia: () => 'prácticas @ leganux.net (2026–hoy) · servicio social @ garzabús (jun–nov 2026)',
   proyectos: () => projects.map(p => `<a href="${esc(p.links[0][1])}">${esc(p.t)}</a>`).join(' · '),
   contacto: () => 'correo: <a href="mailto:gabbgari2003@gmail.com">gabbgari2003@gmail.com</a>',
   cv: () => '<a href="docs/CV_Angel_Gabriel_Garcia_Rivera.pdf" download>descargar cv (pdf)</a>',
   ping: () => `PING gabgari.github.io: 64 bytes, tiempo=${8 + Math.round(Math.random() * 30)} ms · señal: excelente`,
-  b0t: () => '[•_•] hola, soy B0T, la mascota de gabriel. traigo audífonos, antena y tenis morados. si algo falla, yo no fui.',
   sudo: () => '<span class="e">buen intento.</span>',
   clear: () => { out.innerHTML = ''; return null; }
 };
 const runCmd = raw => { const c = raw.trim().toLowerCase(); if (!c) return; print(`<span class="p">gab@uaeh:~$</span> ${esc(c)}`); const f = cmds[c.split(' ')[0]]; const r = f ? f() : `<span class="e">comando no encontrado: ${esc(c)}</span> · prueba <b>help</b>`; if (r) print(r); };
 print('bienvenido a gabgari.exe · escribe <b>help</b> o toca un comando');
-$('#chips').innerHTML = ['help','b0t','sobre','proyectos','ping'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+$('#chips').innerHTML = ['help','sobre','experiencia','proyectos','cv'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
 $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) runCmd(b.dataset.c); });
 $('#cliForm').addEventListener('submit', e => { e.preventDefault(); runCmd(cin.value); cin.value = ''; });
 
