@@ -95,7 +95,7 @@ Pregunta y espera:
 5. **Stack (oscura)**: **teclado mecánico 3D**. Ver paso 5.
 6. **Prompts (clara)**: ventana tipo explorador con carpetas (imagen-ia, ux-ui, auditoría, skills) que se abren con breadcrumb y botón "volver"; vacías muestran "próximamente".
 7. **Sobre mí (clara)**: historia en formato chat (preguntas de "tú" y respuestas en globos del color de acento), con foto y la publicación o logro principal.
-8. **Contacto (oscura)**: "¿hacemos algo?" con la palabra clave en gótica grunge, botón grande del correo, copiar correo, LinkedIn, GitHub, CV, y una **terminal interactiva** con comandos (`help`, `sobre`, `experiencia`, `proyectos`, `contacto`, `cv`, `ping`, `clear`; la mascota no es un comando). Pie con créditos y reloj local. Firma gigante del alias en gótica grunge (mitad tinta, mitad acento).
+8. **Contacto (oscura)**: un encabezado sencillo ("contacto."), botón grande del correo, copiar correo, LinkedIn, GitHub, CV, y una **terminal interactiva** con comandos (`help`, `sobre`, `experiencia`, `proyectos`, `contacto`, `cv`, `ping`, `clear`; la mascota no es un comando). Pie con créditos y reloj local. Firma gigante del alias en gótica grunge (mitad tinta, mitad acento).
 
 **Tema claro/oscuro al hacer scroll**: cada `<section>` lleva `data-theme="dark"` o nada. Con ScrollTrigger, al cruzar la mitad de la pantalla se pone o quita la clase `dark` en `<html>`; el fondo y el texto hacen transición de ~0.7 s.
 

@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero h1 .hl{position:relative;display:inline-block;z-index:0}
 .hero h1 .hl::before{content:"";position:absolute;z-index:-1;left:0;right:.04em;bottom:.02em;height:.13em;background:var(--uv);border-radius:.1em;transform:rotate(-1.5deg) scaleX(var(--sx,1));transform-origin:left}
 .hero h1 .uvt{color:var(--uv)}
-.hero p.lead{max-width:470px;margin:26px 0 0;font-size:19px;color:#2c2b33}
+.hero p.lead{max-width:540px;margin:26px 0 0;font-size:19px;line-height:1.55;color:#2c2b33}
 .hero p.lead b{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:0 6px;font-weight:700}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s;box-shadow:4px 4px 0 var(--ink);background:#fff}
@@ -484,52 +484,17 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 </style>
 
 <style>
-/* TELECOM: osciloscopio + cadena de comunicación */
-.stk.sig{gap:3px}
-.stk.sig i{display:inline-block;width:3px;border-radius:1px;background:var(--uv);align-self:flex-end;margin-bottom:3px}
-.stk.sig i:nth-child(1){height:5px}.stk.sig i:nth-child(2){height:8px}.stk.sig i:nth-child(3){height:11px}.stk.sig i:nth-child(4){height:14px;margin-right:5px;animation:sigb 2.4s steps(1) infinite}
-@keyframes sigb{0%,70%{opacity:1}71%,85%{opacity:.25}86%{opacity:1}}
-.tc-lead{max-width:760px;font-size:clamp(18px,1.6vw,22px);line-height:1.55;margin:0 0 34px;color:#cfcbc4}
-.tc-lead b{color:#fff;font-weight:700}
-.scope{border:2px solid #2c2a30;border-radius:14px;background:#0b0a0d;overflow:hidden;box-shadow:0 0 0 6px #18161c,0 30px 60px -30px rgba(123,60,255,.55)}
-.scope-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid #24222a;background:#141217}
-.scope-t{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9a4b4;letter-spacing:.06em;text-transform:uppercase}
-.scope-t i{width:8px;height:8px;border-radius:50%;background:#7b3cff;box-shadow:0 0 10px #9d6bff}
-.scope-modes{display:flex;gap:6px}
-.scope-modes button{min-width:52px;min-height:40px;padding:0 12px;border-radius:6px;border:1.5px solid #3a3742;background:#1c1a21;color:#d9d5e2;font:700 13px var(--m);text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.scope-modes button:hover{border-color:#7b3cff}
-.scope-modes button[aria-pressed="true"]{background:#7b3cff;border-color:#7b3cff;color:#fff;box-shadow:0 0 18px -4px #9d6bff}
-.scope-screen{position:relative;aspect-ratio:2.6/1}
-.scope-screen canvas{display:block;width:100%;height:100%}
-.ch{position:absolute;left:14px;font-size:11px;padding:3px 7px;border-radius:3px;background:rgba(11,10,13,.8)}
-.ch1{top:12px;color:#b9a3ff}.ch2{top:calc(50% + 8px);color:#5ec8ff}
-.scope-read{padding:10px 16px;border-top:1px solid #24222a;font-size:12.5px;color:#a9a4b4;background:#141217;min-height:40px}
-.scope-read b{color:#fff}
-.chain{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.chain li{position:relative;padding:18px 16px;border:1.5px solid #34313b;border-radius:10px;background:#16141a;color:#ece9f2;transition:border-color .25s,translate .25s}
-.chain li:hover{border-color:#7b3cff;translate:0 -3px}
-.chain li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-13px;width:12px;height:2px;background:repeating-linear-gradient(90deg,#7b3cff 0 4px,transparent 4px 7px)}
-.chain span{font-size:11px;color:#9d6bff}
-.chain b{display:block;font:800 20px/1.1 var(--d);margin:8px 0 6px;letter-spacing:-.02em}
-.chain small{font-size:14px;line-height:1.45;color:#b5b0bd}
-.field{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}
-.field>.mono{font-size:13px;color:#a9a4b4;margin-right:4px}
-.field .stk{color:var(--ink)}
-@media (max-width:900px),(orientation:portrait) and (max-width:1180px){
-  .chain{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .chain li:last-child{grid-column:1/-1}
-  .chain li::after{display:none}
-  .scope-screen{aspect-ratio:1.5/1}
-}
-@media (max-width:520px){.chain{grid-template-columns:1fr}.scope-modes{width:100%}.scope-modes button{flex:1}}
+.pi-img{display:block;position:relative;z-index:1;margin:-6px -6px 14px;border:2px solid var(--ink);border-radius:5px;overflow:hidden;background:#111;aspect-ratio:4/3}
+.pi-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pi-img:hover img{transform:scale(1.04)}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <nav class="nav" aria-label="Principal">
   <a class="logo" href="#inicio"><img class="b0t-ico" src="img/b0t-logo.webp" alt="">gabgari<b>.exe</b></a>
-  <a class="l" href="#telecom">telecom</a><a class="l" href="#experiencia">experiencia</a><a class="l" href="#proyectos">proyectos</a><a class="l" href="#stack">stack</a><a class="l" href="#sobre-mi">sobre mí</a>
-  <a class="st" href="#contacto"><i></i>disponible</a>
+  <a class="l" href="#experiencia">experiencia</a><a class="l" href="#proyectos">proyectos</a><a class="l" href="#stack">stack</a><a class="l" href="#sobre-mi">sobre mí</a>
+  <a class="st" href="#contacto"><i></i>contacto</a>
 </nav>
 
 <div class="fabric" aria-hidden="true"></div>
@@ -537,9 +502,9 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 <section class="hero" id="inicio">
   <div class="lanyard-wrap" id="badge"></div>
   <div class="w content">
-    <div class="stickers"><span class="stk uv">ing. telecom</span><span class="stk lime">uaeh '27</span><span class="stk">hidalgo, mx</span><span class="stk sig" aria-label="señal fuerte"><i></i><i></i><i></i><i></i> señal</span></div>
+    <div class="stickers"><span class="stk uv">ing. telecom</span><span class="stk lime">uaeh '27</span><span class="stk">hidalgo, mx</span></div>
     <h1 id="h1"><span class="sp">hola, soy </span><span class="hl">gabriel</span> <span class="uvt">garcía</span></h1>
-    <p class="lead">estudiante de ingeniería en telecomunicaciones con interés en el mundo de la <b>tecnología</b> y la <b>IA</b>.</p>
+    <p class="lead">estudiando ingeniería en telecomunicaciones entendí lo importante que es un buen sistema de transmisión y recepción: que sea seguro y que siempre esté al servicio de quien lo usa. es la idea que intento llevar a todo lo que construyo.</p>
     <div class="ctas"><a class="btn dark" href="#proyectos">ver proyectos ↓</a><a class="btn" href="docs/CV_Angel_Gabriel_Garcia_Rivera.pdf" download>descargar cv</a></div>
     <div class="tip mono">// tip: el gafete se arrastra. y se voltea si le das clic.</div>
   </div>
@@ -551,35 +516,14 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
   <div class="care dk rv"><b>gg® 00</b><span>lo que me mueve</span></div>
   <p class="manifest" id="manifest">me interesa <em>optimizar</em>, <em>automatizar</em> y <em>crear soluciones</em>: sistemas que le faciliten las tareas a la gente.</p>
   <div class="ints">
-    <div class="int"><span class="n mono">01</span><b>redes</b><small>cómo viaja la información: modelo osi, tcp/ip, de un switch a internet</small><svg viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="30" r="7"/><circle cx="60" cy="12" r="7"/><circle cx="60" cy="48" r="7"/><circle cx="104" cy="30" r="7"/><path d="M22 27 54 15M22 33l32 12M66 15l32 12M66 45l32-12M60 19v22"/></g></svg></div>
-    <div class="int"><span class="n mono">02</span><b>telecom</b><small>antenas, señales, modulación y fibra óptica</small><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M0 30C10 6 20 6 30 30S50 54 60 30 80 6 90 30s20 24 30 0" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
+    <div class="int"><span class="n mono">01</span><b>redes</b><small>cómo viaja la información, de un switch a internet</small><svg viewBox="0 0 120 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="30" r="7"/><circle cx="60" cy="12" r="7"/><circle cx="60" cy="48" r="7"/><circle cx="104" cy="30" r="7"/><path d="M22 27 54 15M22 33l32 12M66 15l32 12M66 45l32-12M60 19v22"/></g></svg></div>
+    <div class="int"><span class="n mono">02</span><b>telecom</b><small>antenas, señales y fibra óptica</small><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M0 30C10 6 20 6 30 30S50 54 60 30 80 6 90 30s20 24 30 0" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></div>
     <div class="int ia"><span class="n mono">03</span><b>IA</b><small>agentes que ayudan a construir software y automatizar procesos</small><div class="spark" aria-hidden="true"></div></div>
   </div>
 </div></section>
 
-<section class="sec" id="telecom" data-theme="dark"><div class="w">
-  <div class="sh rv"><h2>telecom<em>.</em></h2><div class="care"><b>gg® ∿</b><span>lo que estudio</span><span>señal fuerte</span></div></div>
-  <p class="tc-lead rv">la información no viaja sola: se convierte en <b>señal</b>, se <b>modula</b>, cruza el aire, el cobre o la <b>fibra</b>, y del otro lado alguien la recupera. eso es lo que estudio en la uaeh.</p>
-  <div class="scope rv">
-    <div class="scope-bar">
-      <span class="scope-t mono"><i></i>osc-01 · modulación</span>
-      <div class="scope-modes" role="group" aria-label="Tipo de modulación"><button type="button" data-mod="am" aria-pressed="true">am</button><button type="button" data-mod="fm" aria-pressed="false">fm</button><button type="button" data-mod="ask" aria-pressed="false">ask</button><button type="button" data-mod="psk" aria-pressed="false">psk</button></div>
-    </div>
-    <div class="scope-screen"><canvas id="scope" role="img" aria-label="Osciloscopio: señal del mensaje y señal modulada"></canvas><span class="ch ch1 mono">ch1 · mensaje</span><span class="ch ch2 mono">ch2 · modulada</span></div>
-    <div class="scope-read mono" id="scopeRead" aria-live="polite"></div>
-  </div>
-  <ol class="chain">
-    <li class="rv"><span class="mono">01</span><b>fuente</b><small>voz, datos o video: lo que se quiere enviar</small></li>
-    <li class="rv"><span class="mono">02</span><b>modulación</b><small>am, fm y digitales como ask, fsk, psk y qam</small></li>
-    <li class="rv"><span class="mono">03</span><b>canal</b><small>aire con antenas, cobre o fibra óptica, con ruido y atenuación</small></li>
-    <li class="rv"><span class="mono">04</span><b>receptor</b><small>filtrar, demodular y recuperar la información</small></li>
-    <li class="rv"><span class="mono">05</span><b>red</b><small>modelo osi, tcp/ip, switches y routers hasta internet</small></li>
-  </ol>
-  <div class="field rv"><span class="mono">en laboratorio y en campo →</span><span class="stk">osciloscopio</span><span class="stk">analizador de espectro</span><span class="stk">instalación de gps</span><span class="stk">fundamentos de redes (cisco)</span></div>
-</div></section>
-
 <section class="sec" id="experiencia" data-theme="dark"><div class="w">
-  <div class="sh rv"><h2>experiencia<em>.</em></h2><div class="care"><b>gg® 01</b><span>100% telecom</span><span>hecho en hidalgo</span></div></div>
+  <div class="sh rv"><h2>experiencia<em>.</em></h2><div class="care"><b>gg® 01</b><span>aprendiendo</span><span>hecho en hidalgo</span></div></div>
   <div class="term rv">
     <div class="bar"><i></i><i></i><i></i><span class="mono">gabriel@uaeh: ~/experiencia</span></div>
     <div class="log" id="log">
@@ -631,7 +575,7 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 </div></section>
 
 <section class="contact" id="contacto" data-theme="dark"><div class="w">
-  <div class="c-head"><h2 class="rv">¿hacemos <span>algo</span>?</h2><img class="b0t b0t-acro" src="img/bot-acrobacia.webp" alt="B0T haciendo una acrobacia" loading="lazy"></div>
+  <div class="c-head"><h2 class="rv">contacto<span>.</span></h2><img class="b0t b0t-acro" src="img/bot-acrobacia.webp" alt="B0T haciendo una acrobacia" loading="lazy"></div>
   <div class="cgrid">
     <div class="rv">
       <a class="mailbtn" href="mailto:gabbgari2003@gmail.com">gabbgari2003@gmail.com <span>↗</span></a>
@@ -667,7 +611,7 @@ const NARROW = matchMedia('(max-width: 900px), (orientation: portrait) and (max-
 const desktop = !NARROW.matches;
 
 /* marquesina */
-const words = ['telecom','redes','fibra óptica','antenas','señales','modulación','espectro','tcp/ip','gps','iot','agentes de ia','automatización','uaeh'];
+const words = ['automatización','agentes de ia','redes','apis rest','node.js','mongodb','apps script','gps','diseño','uaeh'];
 const run = words.map(w => `${esc(w)}<i>✦</i>`).join('');
 $('#marq').innerHTML = `<span>${run}${run}</span><span>${run}${run}</span>`;
 
@@ -774,28 +718,43 @@ const folders = [
   {id:'imagen-ia', name:'imagen-ia', col:'#7b3cff', desc:'imágenes generadas con IA y el prompt exacto para recrearlas', items:[]},
   {id:'ux-ui', name:'ux-ui', col:'#4c1d95', desc:'prompts para diseñar interfaces y revisar experiencia de usuario', items:[]},
   {id:'auditoria', name:'auditoria', col:'#d6d8de', desc:'prompts para revisiones y auditorías de sistemas, código y seguridad', items:[]},
-  {id:'skills', name:'skills', col:'#2a2832', desc:'instrucciones y skills personalizadas para asistentes de IA', items:[
-    { title: 'portafolio-gen-z', kind: 'skill · SKILL.md', desc: 'crea un portafolio como este con tus datos, fotos y colores: gafete 3D, tema claro/oscuro al hacer scroll, teclado mecánico del stack y más. funciona con cualquier agente de ia (claude code, cursor, copilot, chatgpt, gemini…).', tags: ['portafolio', 'html', 'gsap', 'three.js'], file: 'prompts/skills/portafolio-gen-z/SKILL.md', gh: 'https://github.com/gabgari/gabgari.github.io/blob/main/prompts/skills/portafolio-gen-z/SKILL.md',
-      prompt: 'Usa el skill "portafolio-gen-z" (https://gabgari.github.io/prompts/skills/portafolio-gen-z/SKILL.md; si no puedes abrir enlaces, te lo adjunto) y crea mi portafolio personal idéntico en estructura y estilo a https://gabgari.github.io, pero con MIS datos y preferencias.\nAntes de escribir código, hazme la entrevista del paso 1 del skill (una sola tanda de preguntas). No inventes experiencia, proyectos ni habilidades: si falta un dato, pregúntamelo o déjalo fuera.\nEntrégame el sitio funcionando, revisado en celular y escritorio, y listo para publicar en GitHub Pages.' }
-  ]}
+  {id:'skills', name:'skills', col:'#2a2832', desc:'instrucciones y skills personalizadas para asistentes de IA', items:[]}
 ];
+/* el contenido de cada carpeta vive en prompts/prompts.json (ver COMO-AGREGAR-PROMPTS.md) */
 const folderSvg = col => `<svg viewBox="0 0 84 68" aria-hidden="true"><path d="M4 12a6 6 0 0 1 6-6h20l8 8h36a6 6 0 0 1 6 6v38a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6Z" fill="${col}" stroke="#101014" stroke-width="2.5"/></svg>`;
 const filesEl = $('#files'), fview = $('#fview'), crumb = $('#crumb');
+const countText = f => f.items.length ? f.items.length + (f.items.length === 1 ? ' archivo' : ' archivos') : 'vacía · pronto';
 const showRoot = () => {
   fview.hidden = true; filesEl.hidden = false;
   crumb.innerHTML = '<span>~/gabriel/prompts</span>';
+};
+const card = (f, it, i) => {
+  const name = it.archivo ? it.archivo.split('/').pop() : '';
+  return `<article class="pitem">
+    ${it.imagen ? `<a class="pi-img" href="${esc(it.imagen)}" target="_blank" rel="noopener"><img src="${esc(it.imagen)}" alt="${esc(it.titulo)}" loading="lazy"></a>` : ''}
+    <div class="pi-top"><span class="pi-kind">${esc(it.tipo || f.name)}</span><span class="pi-dot"></span></div>
+    <h4>${esc(it.titulo)}</h4>
+    ${it.descripcion ? `<p>${esc(it.descripcion)}</p>` : ''}
+    ${(it.etiquetas || []).length ? `<div class="pi-tags">${it.etiquetas.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    <div class="pi-acts">
+      ${it.archivo ? `<a class="pi-btn dark" href="${esc(it.archivo)}" download="${esc(name)}">descargar ↓</a>` : ''}
+      ${it.prompt ? `<button type="button" class="pi-btn${it.archivo ? '' : ' dark'}" data-copy="${f.id}:${i}">copiar prompt</button>` : ''}
+      ${it.enlace ? `<a class="pi-btn" href="${esc(it.enlace)}" target="_blank" rel="noopener">ver ↗</a>` : ''}
+    </div>
+    ${it.prompt ? `<details class="pi-prompt"><summary>ver prompt</summary><pre>${esc(it.prompt)}</pre></details>` : ''}
+  </article>`;
 };
 const openFolder = id => {
   const f = folders.find(x => x.id === id); if (!f) return;
   filesEl.hidden = true; fview.hidden = false;
   crumb.innerHTML = `<button type="button" data-root>~/gabriel/prompts</button><span>/ ${esc(f.name)}</span>`;
   fview.innerHTML = `<button type="button" class="back" data-root>← volver</button>` + (f.items.length
-    ? `<div class="items">${f.items.map((it, i) => `<article class="pitem"><div class="pi-top"><span class="pi-kind">${esc(it.kind)}</span><span class="pi-dot"></span></div><h4>${esc(it.title)}</h4><p>${esc(it.desc)}</p><div class="pi-tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div><div class="pi-acts"><a class="pi-btn dark" href="${esc(it.file)}" download="SKILL.md">descargar ↓</a>${it.prompt ? `<button type="button" class="pi-btn" data-copy="${f.id}:${i}">copiar prompt maestro</button>` : ''}${it.gh ? `<a class="pi-btn" href="${esc(it.gh)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</div>${it.prompt ? `<details class="pi-prompt"><summary>ver prompt maestro</summary><pre>${esc(it.prompt)}</pre></details>` : ''}</article>`).join('')}</div>`
+    ? `<div class="items">${f.items.map((it, i) => card(f, it, i)).join('')}</div>`
     : `<div class="empty">${folderSvg(f.col)}<div><b>${esc(f.name)}/ está vacía (por ahora)</b><p>${esc(f.desc)}. muy pronto subo los primeros.</p></div></div>`);
   if (window.gsap && !reduce) gsap.from(fview.children, { y: 14, opacity: 0, duration: .4, stagger: .06, ease: 'power3.out' });
   fview.querySelector('.back').focus({ preventScroll: true });
 };
-filesEl.innerHTML = folders.map(f => `<button type="button" class="file" data-id="${f.id}">${folderSvg(f.col)}<b>${esc(f.name)}/</b><small>${f.items.length ? f.items.length + (f.items.length === 1 ? ' archivo' : ' archivos') : 'vacía · pronto'}</small></button>`).join('');
+filesEl.innerHTML = folders.map(f => `<button type="button" class="file" data-id="${f.id}">${folderSvg(f.col)}<b>${esc(f.name)}/</b><small>${countText(f)}</small></button>`).join('');
 filesEl.addEventListener('click', e => { const b = e.target.closest('.file'); if (b) openFolder(b.dataset.id); });
 fview.addEventListener('click', async e => {
   const b = e.target.closest('[data-copy]'); if (!b) return;
@@ -806,53 +765,12 @@ fview.addEventListener('click', async e => {
 });
 $('.finder').addEventListener('click', e => { if (e.target.closest('[data-root]')) { showRoot(); filesEl.querySelector('.file')?.focus({ preventScroll: true }); } });
 showRoot();
-if (shot && qs.get('open')) openFolder(qs.get('open'));
+fetch('prompts/prompts.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
+  folders.forEach(f => { f.items = Array.isArray(data[f.id]) ? data[f.id].filter(it => it && it.titulo) : []; });
+  filesEl.querySelectorAll('.file').forEach(b => { b.querySelector('small').textContent = countText(folders.find(x => x.id === b.dataset.id)); });
+  if (shot && qs.get('open')) openFolder(qs.get('open'));
+}).catch(err => console.warn('prompts.json no se pudo leer (revisa que el JSON esté bien escrito):', err));
 
-
-/* osciloscopio: mensaje (ch1) y señal modulada (ch2) */
-(() => {
-  const cv = $('#scope'); if (!cv) return;
-  const ctx = cv.getContext('2d'), read = $('#scopeRead');
-  const BITS = [1,0,1,1,0,0,1,0,1,1,1,0,1,0,0,1];
-  const info = {
-    am: '<b>am</b> · la amplitud de la portadora sigue al mensaje · índice m = 0.6',
-    fm: '<b>fm</b> · la frecuencia de la portadora sigue al mensaje · β = 6',
-    ask: '<b>ask</b> · bit 1 = portadora, bit 0 = casi nada · modulación digital',
-    psk: '<b>psk</b> · cada bit cambia la fase de la portadora 180°'
-  };
-  let mode = 'am', W = 0, H = 0, dpr = 1, t0 = 0, on = false, raf = 0;
-  const bitAt = x => BITS[((Math.floor(x) % BITS.length) + BITS.length) % BITS.length];
-  const sig = (x, tt) => {
-    const u = x * 4 + tt * 0.6;
-    if (mode === 'am') { const m = Math.sin(2 * Math.PI * u / 4); return [m, (1 + 0.6 * m) / 1.6 * Math.sin(2 * Math.PI * u * 5)]; }
-    if (mode === 'fm') { const m = Math.sin(2 * Math.PI * u / 4); return [m, Math.sin(2 * Math.PI * u * 5 + 6 * Math.cos(2 * Math.PI * u / 4))]; }
-    const b = bitAt(u), c = Math.sin(2 * Math.PI * u * 4);
-    return mode === 'ask' ? [b ? 1 : -1, (b ? 1 : 0.12) * c] : [b ? 1 : -1, b ? c : -c];
-  };
-  const draw = tt => {
-    if (!W) return;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#0b0a0d'; ctx.fillRect(0, 0, W, H);
-    ctx.lineWidth = 1;
-    for (let i = 1; i < 10; i++) { ctx.strokeStyle = i === 5 ? 'rgba(185,163,255,.22)' : 'rgba(185,163,255,.08)'; ctx.beginPath(); ctx.moveTo(W * i / 10, 0); ctx.lineTo(W * i / 10, H); ctx.stroke(); }
-    for (let j = 1; j < 8; j++) { ctx.strokeStyle = j === 4 ? 'rgba(185,163,255,.22)' : 'rgba(185,163,255,.08)'; ctx.beginPath(); ctx.moveTo(0, H * j / 8); ctx.lineTo(W, H * j / 8); ctx.stroke(); }
-    const n = Math.max(400, Math.round(W * 1.5));
-    const trace = (k, y0, amp, col, glow, lw) => {
-      ctx.beginPath();
-      for (let i = 0; i <= n; i++) { const x = i / n, v = sig(x, tt)[k], px = x * W, py = y0 - v * amp; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.shadowColor = glow; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0;
-    };
-    trace(0, H * 0.3, H * 0.12, '#b9a3ff', 'rgba(157,107,255,.9)', 1.6);
-    trace(1, H * 0.7, H * 0.22, '#5ec8ff', 'rgba(94,200,255,.9)', 1.8);
-  };
-  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); draw(t0); };
-  const loop = now => { t0 = now / 1000; draw(t0); raf = on ? requestAnimationFrame(loop) : 0; };
-  const setMode = m => { mode = m; read.innerHTML = info[m]; document.querySelectorAll('.scope-modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mod === m)); if (!on) draw(t0); };
-  $('.scope-modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.mod); });
-  new IntersectionObserver(es => es.forEach(e => { on = e.isIntersecting && !reduce && !shot; if (on && !raf) raf = requestAnimationFrame(loop); })).observe(cv);
-  new ResizeObserver(size).observe(cv);
-  setMode('am'); size();
-})();
 
 /* chat */
 const chat = [
@@ -875,22 +793,19 @@ $('#chat').innerHTML = chat.map(([who, html]) => { const side = who.startsWith('
 const out = $('#out'), cin = $('#cin');
 const print = (html, cls = '') => { out.insertAdjacentHTML('beforeend', `<div class="${cls}">${html}</div>`); out.scrollTop = out.scrollHeight; };
 const cmds = {
-  help: () => 'comandos: <b>sobre</b>, <b>traceroute</b>, <b>señal</b>, <b>experiencia</b>, <b>proyectos</b>, <b>contacto</b>, <b>cv</b>, <b>ping</b>, <b>clear</b>',
+  help: () => 'comandos: <b>sobre</b>, <b>experiencia</b>, <b>proyectos</b>, <b>contacto</b>, <b>cv</b>, <b>ping</b>, <b>clear</b>',
   sobre: () => 'gabriel garcía · estudiante de ing. en telecomunicaciones (uaeh, 2022–2027) · hidalgo, mx',
   experiencia: () => 'prácticas @ leganux.net (2026–hoy) · servicio social @ garzabús (jun–nov 2026)',
   proyectos: () => projects.map(p => `<a href="${esc(p.links[0][1])}">${esc(p.t)}</a>`).join(' · '),
   contacto: () => 'correo: <a href="mailto:gabbgari2003@gmail.com">gabbgari2003@gmail.com</a> · ig: <a href="https://www.instagram.com/ggabgari/" target="_blank" rel="noopener">@ggabgari</a>',
   cv: () => '<a href="docs/CV_Angel_Gabriel_Garcia_Rivera.pdf" download>descargar cv (pdf)</a>',
   ping: () => `PING gabgari.github.io: 64 bytes, tiempo=${8 + Math.round(Math.random() * 30)} ms · señal: excelente`,
-  traceroute: () => ['traceroute a gabgari.github.io, 30 saltos máx.',' 1  router de casa (hidalgo)  1.8 ms',' 2  isp · fibra óptica  6.4 ms',' 3  backbone mx  14.9 ms',' 4  cdn de github  22.3 ms',' 5  <b>gabgari.github.io</b>  23.1 ms ✓'].join('<br>'),
-  'señal': () => `rssi: -${48 + Math.round(Math.random() * 12)} dBm · snr: ${24 + Math.round(Math.random() * 8)} dB · enlace: estable ▂▄▆█`,
-  senal: () => cmds['señal'](),
   sudo: () => '<span class="e">buen intento.</span>',
   clear: () => { out.innerHTML = ''; return null; }
 };
 const runCmd = raw => { const c = raw.trim().toLowerCase(); if (!c) return; print(`<span class="p">gab@uaeh:~$</span> ${esc(c)}`); const f = cmds[c.split(' ')[0]]; const r = f ? f() : `<span class="e">comando no encontrado: ${esc(c)}</span> · prueba <b>help</b>`; if (r) print(r); };
 print('bienvenido a gabgari.exe · escribe <b>help</b> o toca un comando');
-$('#chips').innerHTML = ['help','traceroute','señal','proyectos','cv'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+$('#chips').innerHTML = ['help','sobre','experiencia','proyectos','cv'].map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
 $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) runCmd(b.dataset.c); });
 $('#cliForm').addEventListener('submit', e => { e.preventDefault(); runCmd(cin.value); cin.value = ''; });
 

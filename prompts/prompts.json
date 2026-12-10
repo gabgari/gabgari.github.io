@@ -1,0 +1,21 @@
+{
+  "imagen-ia": [],
+  "ux-ui": [],
+  "auditoria": [],
+  "skills": [
+    {
+      "titulo": "portafolio-gen-z",
+      "tipo": "skill · SKILL.md",
+      "descripcion": "crea un portafolio como este con tus datos, fotos y colores: gafete 3D, tema claro/oscuro al hacer scroll, teclado mecánico del stack y más. funciona con cualquier agente de ia (claude code, cursor, copilot, chatgpt, gemini…).",
+      "etiquetas": [
+        "portafolio",
+        "html",
+        "gsap",
+        "three.js"
+      ],
+      "archivo": "prompts/skills/portafolio-gen-z/SKILL.md",
+      "enlace": "https://github.com/gabgari/gabgari.github.io/blob/main/prompts/skills/portafolio-gen-z/SKILL.md",
+      "prompt": "Usa el skill \"portafolio-gen-z\" (https://gabgari.github.io/prompts/skills/portafolio-gen-z/SKILL.md; si no puedes abrir enlaces, te lo adjunto) y crea mi portafolio personal idéntico en estructura y estilo a https://gabgari.github.io, pero con MIS datos y preferencias.\nAntes de escribir código, hazme la entrevista del paso 1 del skill (una sola tanda de preguntas). No inventes experiencia, proyectos ni habilidades: si falta un dato, pregúntamelo o déjalo fuera.\nEntrégame el sitio funcionando, revisado en celular y escritorio, y listo para publicar en GitHub Pages."
+    }
+  ]
+}
