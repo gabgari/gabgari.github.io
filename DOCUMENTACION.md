@@ -93,7 +93,7 @@ Reemplaza el PDF en `docs/` **con el mismo nombre** (`CV_Angel_Gabriel_Garcia_Ri
 - Para convertir a `.webp` puedes usar https://squoosh.app (gratis, en el navegador).
 
 ### 4.6.1 Fotos de fondo de la portada (loop de 4 s)
-Están en `index.html` dentro de `<div class="hero-photo">`: una `<img>` por foto (`img/torre.webp`, `img/torre-red.webp`, `img/red-global.webp`). Para agregar otra, copia una línea `<img …>` y cambia `src`. `style="--pos:50% 50%"` mueve el encuadre. El blanco y negro y el desvanecido los pone el CSS, así que puedes subir la foto a color. El tiempo (4000 ms) está en el bloque `fotos de la portada` del JS.
+Están en `index.html` dentro de `<div class="hero-photo">`: una `<img>` por foto (`img/torre.webp`, `img/torre-red.webp`, `img/red-global.webp`, `img/chip-ia.webp`). Para agregar otra, copia una línea `<img …>` y cambia `src`. `style="--pos:50% 50%"` mueve el encuadre. El blanco y negro y el desvanecido los pone el CSS, así que puedes subir la foto a color. El tiempo (4000 ms) está en el bloque `fotos de la portada` del JS.
 
 ### 4.7 Agregar una red social
 En la sección `contacto` copia un botón:
