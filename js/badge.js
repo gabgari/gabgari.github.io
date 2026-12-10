@@ -21934,12 +21934,20 @@ async function pd(e, { photo: t, backPhoto: n, photoFocus: r = {}, pass: i = !1,
 		}),
 		dd(n),
 		fd(a)
-	]), d = (0, u.createRoot)(e);
-	return d.render(/* @__PURE__ */ (0, $l.jsx)(ed, {
+	]), d = (0, u.createRoot)(e), f = o, p = () => d.render(/* @__PURE__ */ (0, $l.jsx)(ed, {
 		frontImage: s,
 		backImage: c,
 		strapImage: l,
-		...o
-	})), d;
+		...f
+	}));
+	return p(), {
+		root: d,
+		update(e) {
+			f = {
+				...f,
+				...e
+			}, p();
+		}
+	};
 }
 export { dd as buildBack, ud as buildFront, fd as buildStrap, pd as mountBadge };

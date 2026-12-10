@@ -83,7 +83,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .marq span{font:800 22px/1 var(--d);padding:14px 0;white-space:nowrap;letter-spacing:-.01em}
 .marq span i{font-style:normal;color:#101014;margin:0 18px}
 @keyframes mq{to{transform:translateX(-50%)}}
-@media(max-width:900px){.hero .content{justify-content:flex-end;padding-top:650px;padding-bottom:130px}.hero .content>*{max-width:none}.note{display:none}.hero h1{max-width:none}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.hero .content{justify-content:flex-start;padding-top:var(--zone,650px);padding-bottom:130px}.hero .content>*{max-width:none}.note{display:none}.hero h1{max-width:none}}
 
 /* secciones */
 .sec{padding:clamp(90px,11vw,150px) 0 0}
@@ -131,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pc .acts a:first-child{background:var(--ink);color:#fff}
 .pc .acts a:hover{background:var(--uv);color:#fff;border-color:var(--uv)}
 .desk>.hand{position:absolute;right:26px;bottom:18px;rotate:-4deg}
-@media(max-width:900px){.desk{height:auto;border:0;display:grid;gap:30px}.pc{position:relative;width:auto;left:auto!important;top:auto!important;cursor:auto;touch-action:auto}.desk>.hand{display:none}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.desk{height:auto;border:0;display:grid;gap:30px}.pc{position:relative;width:auto;left:auto!important;top:auto!important;cursor:auto;touch-action:auto}.desk>.hand{display:none}}
 
 /* laptop de stickers */
 .laptop{position:relative;max-width:980px;margin:0 auto}
@@ -147,7 +147,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .legend h3 i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink)}
 .legend ul{margin:0;padding:0;list-style:none;font-size:15.5px;color:#2c2b33}
 .legend li{padding:4px 0;border-bottom:1px dashed rgba(16,16,20,.15)}
-@media(max-width:900px){.lid{height:auto;padding:70px 16px 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.sk{position:static;cursor:auto;touch-action:auto}.sk.c{width:auto;height:auto;border-radius:999px}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.lid{height:auto;padding:70px 16px 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.sk{position:static;cursor:auto;touch-action:auto}.sk.c{width:auto;height:auto;border-radius:999px}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.legend{grid-template-columns:1fr}}
 
 /* carpeta de prompts */
@@ -215,7 +215,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:110px;padding:22px 0 30px;border-top:2px solid var(--ink)}
 .big-name{font:800 clamp(70px,19vw,320px)/.8 var(--d);letter-spacing:-.06em;text-align:center;white-space:nowrap;color:var(--uv);margin-bottom:-.08em;user-select:none}
 .big-name span{color:var(--ink)}
-@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.cgrid{grid-template-columns:1fr}}
 .mock{position:fixed;right:14px;bottom:14px;z-index:60;font:700 12px var(--m);background:var(--ink);color:var(--lime);padding:8px 12px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.marq .tr,.nav .st i,.typing i,.cursor-blink,.upload .pb i{animation:none}}
 </style>
@@ -302,7 +302,7 @@ html.dark .fabric{mix-blend-mode:screen;opacity:.06}
 html.dark .lid{box-shadow:inset 0 2px 0 rgba(255,255,255,.08),10px 10px 0 var(--uv),0 0 0 1px rgba(255,255,255,.1)}
 .lid{height:620px}
 .legend{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:900px){.lid{height:auto}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.lid{height:auto}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.legend{grid-template-columns:1fr}}
 /* color de alto contraste para la IA: morado UV a azul eléctrico */
 :root{--ia:linear-gradient(120deg,#9d6bff 0%,#7b3cff 30%,#2f6bff 70%,#5ec8ff 100%)}
@@ -330,7 +330,7 @@ html.dark .lid{box-shadow:inset 0 2px 0 rgba(255,255,255,.08),10px 10px 0 var(--
 .int.ia small{color:#d7d3ff}
 .int.ia .spark{position:absolute;z-index:-1;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.45),rgba(123,60,255,.25) 45%,transparent 70%);filter:blur(10px);animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.25);opacity:.7}}
-@media(max-width:900px){.ints{grid-template-columns:1fr}.int{min-height:0}.int svg{margin-top:18px}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.ints{grid-template-columns:1fr}.int{min-height:0}.int svg{margin-top:18px}}
 /* encabezados con revelado */
 .sh h2{clip-path:inset(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.int.ia::before,.int.ia .spark{animation:none}body{transition:none}}
@@ -351,7 +351,7 @@ html.dark .lid{box-shadow:inset 0 2px 0 rgba(255,255,255,.08),10px 10px 0 var(--
 .b0t-acro{position:absolute;right:2%;top:-170px;height:220px;width:auto}
 html.dark .b0t{filter:drop-shadow(0 0 30px rgba(123,60,255,.28))}
 @media(max-width:1180px){.b0t-lean{left:-40px;height:250px}}
-@media(max-width:900px){.b0t-say{margin:10px 0 0;width:100%}.b0t-point{height:130px}.b0t-lean{position:relative;left:auto;bottom:auto;height:180px;margin:0 auto -10px}.b0t-acro{height:120px;top:-120px;right:0}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.b0t-say{margin:10px 0 0;width:100%}.b0t-point{height:130px}.b0t-lean{position:relative;left:auto;bottom:auto;height:180px;margin:0 auto -10px}.b0t-acro{height:120px;top:-120px;right:0}}
 </style>
 
 <style>
@@ -387,7 +387,7 @@ html.dark .b0t{filter:drop-shadow(0 0 30px rgba(123,60,255,.28))}
 .key:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .kb-stage .b0t-lean{left:-60px;bottom:30px;height:300px;z-index:4}
 @media(max-width:1180px){.kb-stage .b0t-lean{left:-10px;height:220px}}
-@media(max-width:900px){.kb{--g:3px;--u:calc((100vw - 2 * max(4vw,18px) - 24px - 27px) / 10);padding:12px}.kb{transform:rotateX(14deg)}.kb-stage{padding-top:0}.kb-stage .b0t-lean{position:relative;left:auto;bottom:auto;height:150px;margin:0 auto 6px}.key .nm{display:none}.key .ico{margin-top:0;width:52%;height:52%}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.kb{--g:3px;--u:calc((100vw - 2 * max(4vw,18px) - 24px - 27px) / 10);padding:12px}.kb{transform:rotateX(14deg)}.kb-stage{padding-top:0}.kb-stage .b0t-lean{position:relative;left:auto;bottom:auto;height:150px;margin:0 auto 6px}.key .nm{display:none}.key .ico{margin-top:0;width:52%;height:52%}}
 @media(prefers-reduced-motion:reduce){.oled .car{animation:none}}
 </style>
 
@@ -422,7 +422,7 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 @keyframes glowmv{to{background-position:200% 0}}
 .kb-hint{text-align:center;margin-top:14px;color:#8d877d}
 .kb-hint kbd{font:700 11px var(--m);padding:2px 7px;border-radius:4px;background:#232226;border:1px solid #3a3940;color:#ddd;box-shadow:0 2px 0 #000}
-@media(max-width:900px){.kb-hint{display:none}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.kb-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.kb::after{animation:none}}
 </style>
 
@@ -439,7 +439,7 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 .key .nm{font-size:clamp(6px,.78vw,10px);text-overflow:clip}
 /* B0T en contacto sin invadir la sección anterior */
 .b0t-acro{top:-150px!important;right:0!important;height:160px!important}
-@media(max-width:900px){.b0t-acro{top:-90px!important;height:110px!important}.kb{transform:rotateX(10deg)!important}}
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.b0t-acro{top:-90px!important;height:110px!important}.kb{transform:rotateX(10deg)!important}}
 </style>
 
 <style>
@@ -451,6 +451,15 @@ html.dark .big-name{--g1:#fffaf0;--g2:#e6e0d4;--g3:#a59e92}
 /* las teclas nunca se montan sobre la pantallita */
 .kb-top{z-index:2}
 .keys{z-index:1}
+</style>
+
+<style>
+/* PANTALLAS: zona del gafete calculada en vertical, nota y anchos en pantallas grandes */
+@media (max-width:900px),(orientation:portrait) and (max-width:1180px){.hero .content{padding-top:var(--zone,650px)}}
+@media (max-height:860px),(max-width:1199px){.note{display:none}}@media (min-width:901px) and (max-width:1199px) and (orientation:landscape){.hero .content>*{max-width:min(560px,52vw)}}
+@media (min-width:640px) and (max-width:900px),(min-width:640px) and (max-width:1180px) and (orientation:portrait){.desk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1800px){.w{max-width:1480px}.hero h1{font-size:clamp(54px,6.4vw,150px)}.hero p.lead{font-size:21px;max-width:540px}.kb{--u:clamp(30px,4.2vw,90px)}}
+@media (min-width:2400px){.w{max-width:1760px}body{font-size:19px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -571,7 +580,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasG = !!(window.gsap && window.ScrollTrigger);
 if (hasG) gsap.registerPlugin(ScrollTrigger, ...[window.SplitText, window.Draggable, window.InertiaPlugin].filter(Boolean));
-const desktop = matchMedia('(min-width: 901px)').matches;
+const NARROW = matchMedia('(max-width: 900px), (orientation: portrait) and (max-width: 1180px)');
+const desktop = !NARROW.matches;
 
 /* marquesina */
 const words = ['redes','telecom','agentes de ia','automatización','apis rest','node.js','mongodb','señales','gps','apps script','uaeh'];
@@ -750,7 +760,44 @@ const tick = () => { const t = new Intl.DateTimeFormat('es-MX',{hour:'2-digit',m
 tick(); setInterval(tick, 20000);
 
 /* gafete 3D: su lienzo cubre toda la portada, así nunca se recorta */
-import('./js/badge.js').then(m => m.mountBadge($('#badge'), { photo: 'img/gafete-frente.webp', backPhoto: 'img/gafete-reverso.webp', photoFocus: { zoom: 1.35, focusX: 0.15, focusY: 0.25 }, strapColor: '#7b3cff', finish: 'glossy', anchor: desktop ? 'right' : 'center', size: desktop ? 0.46 : 0.34, strapLength: desktop ? 0.4 : 0.18, intro: !reduce && !shot })).catch(err => console.error('gafete', err));
+/* tamaño del gafete según la pantalla real (no según la altura de la portada) */
+const CARD_RATIO = 1024 / 1440;
+const heroEl = $('.hero'), heroContent = $('.hero .content');
+const badgeLayout = () => {
+  const vw = innerWidth, vh = innerHeight, narrow = NARROW.matches;
+  if (!narrow) {
+    heroEl.style.removeProperty('--zone');
+    const H = heroEl.offsetHeight;
+    const cardH = Math.min(H * 0.48, 620, (vw * 0.27) / CARD_RATIO);
+    const top = Math.min(H * 0.24, 230);
+    return { anchor: 'right', size: cardH / H, strapLength: Math.max(0, (top / H - 0.12) / 0.3) };
+  }
+  /* vertical: gafete arriba y centrado, texto debajo */
+  const cardH = Math.min(vw * 0.56, 400, vh * 0.5) / CARD_RATIO;
+  let top = 96, H = heroEl.offsetHeight, strap = 0;
+  for (let i = 0; i < 3; i++) {
+    strap = Math.max(0, (top / H - 0.12) / 0.3);
+    const realTop = H * (0.12 + 0.3 * strap);
+    heroEl.style.setProperty('--zone', Math.round(realTop + cardH + 36) + 'px');
+    H = heroEl.offsetHeight;
+  }
+  return { anchor: 'center', size: Math.min(0.9, cardH / H), strapLength: strap };
+};
+let badge = null;
+import('./js/badge.js').then(async m => {
+  badge = await m.mountBadge($('#badge'), { photo: 'img/gafete-frente.webp', backPhoto: 'img/gafete-reverso.webp', photoFocus: { zoom: 1.35, focusX: 0.15, focusY: 0.25 }, strapColor: '#7b3cff', finish: 'glossy', ...badgeLayout(), intro: !reduce && !shot });
+}).catch(err => console.error('gafete', err));
+let lastW = innerWidth, lastH = innerHeight, rz;
+addEventListener('resize', () => {
+  clearTimeout(rz);
+  rz = setTimeout(() => {
+    /* ignora el cambio de alto por la barra del navegador en celular */
+    if (Math.abs(innerWidth - lastW) < 2 && Math.abs(innerHeight - lastH) < 160) return;
+    lastW = innerWidth; lastH = innerHeight;
+    if (badge) badge.update(badgeLayout());
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  }, 200);
+});
 
 /* scroll suave */
 let lenis = null;
