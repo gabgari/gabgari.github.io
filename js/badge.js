@@ -21628,6 +21628,7 @@ var Zl = class {
 			normalMap: y,
 			normalScale: new q(.06, .06)
 		});
+		for (let e of [C, w]) e.polygonOffset = !0, e.polygonOffsetFactor = -1, e.polygonOffsetUnits = -4;
 		C.onBeforeCompile = S, w.onBeforeCompile = S;
 		let O = new Pa(), k = new Na({ metalness: 1 }), A = new Pa({
 			map: v,
@@ -21667,15 +21668,17 @@ var Zl = class {
 			let e = E.current, t = ce.width / ce.height, n = le.height / wu(e.size, .15, .9), r = le.width / .72;
 			n * t < r && (n = r / t);
 			let i = n * t;
-			o.aspect = t, o.position.set(0, 0, n / 2 / Math.tan(lu * Math.PI / 360)), o.lookAt(0, 0, 0), o.updateProjectionMatrix(), o.updateMatrixWorld(), x.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(o.matrixWorldInverse), x.foilFill.value.set(3, -1, 4).normalize().transformDirection(o.matrixWorldInverse), x.foilTop.value.set(.5, 4.5, 8).normalize().transformDirection(o.matrixWorldInverse);
-			let a = ((tu[e.anchor] ?? .5) - .5) * i, s = n / 2 + .2, c = n / 2 - n * Tu(.12, .42, wu(e.strapLength, 0, 1)) + (le.hangY - le.height / 2);
-			I.anchor.set(a, s, 0), Qu(I, le, s - c), I.nodes[0].copy(I.anchor), I.previous[0].copy(I.anchor);
+			o.aspect = t;
+			let a = n / 2 / Math.tan(lu * Math.PI / 360);
+			o.position.set(0, 0, a), o.lookAt(0, 0, 0), o.near = Math.max(.05, a * .3), o.far = a * 3, o.updateProjectionMatrix(), o.updateMatrixWorld(), x.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(o.matrixWorldInverse), x.foilFill.value.set(3, -1, 4).normalize().transformDirection(o.matrixWorldInverse), x.foilTop.value.set(.5, 4.5, 8).normalize().transformDirection(o.matrixWorldInverse);
+			let s = ((tu[e.anchor] ?? .5) - .5) * i, c = n / 2 + .2, l = n / 2 - n * Tu(.12, .42, wu(e.strapLength, 0, 1)) + (le.hangY - le.height / 2);
+			I.anchor.set(s, c, 0), Qu(I, le, c - l), I.nodes[0].copy(I.anchor), I.previous[0].copy(I.anchor);
 		}, Ce = () => {
 			let e = E.current, t = `${e.orientation}|${e.cornerRadius}`;
 			if (t !== ue.layoutKey) {
 				le = Mu(e.orientation, e.cornerRadius);
 				let t = Nu(le);
-				M.geometry.dispose(), N.geometry.dispose(), P.geometry.dispose(), M.geometry = t.body, N.geometry = t.face, P.geometry = t.face.clone(), N.position.z = .0166, P.rotation.y = Math.PI, P.position.z = -.0166, F.position.set(0, le.ringY, 0), ue.framingKey = "";
+				M.geometry.dispose(), N.geometry.dispose(), P.geometry.dispose(), M.geometry = t.body, N.geometry = t.face, P.geometry = t.face.clone(), N.position.z = .0172, P.rotation.y = Math.PI, P.position.z = -.0172, F.position.set(0, le.ringY, 0), ue.framingKey = "";
 			}
 			let r = `${t}|${e.size}|${e.anchor}|${e.strapLength}|${ce.width}|${ce.height}`;
 			r !== ue.framingKey && (Se(), ge ? t !== ue.layoutKey && Zu(I, le, !1) : (Zu(I, le, e.intro && !ye), ge = !0));
